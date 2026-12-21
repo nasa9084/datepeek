@@ -1,0 +1,99 @@
+name: Datepeek
+options:
+  bundleIdPrefix: tech.web-apps.datepeek
+  # The UI is written in Japanese; the keys of Sources/Localizable.xcstrings are the Japanese text
+  developmentLanguage: ja
+  deploymentTarget:
+    # Controls (Control Center, Lock Screen, Action button) need iOS 18
+    iOS: "18.0"
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1"
+    SWIFT_VERSION: "5.0"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    # Apple Developer Program team ID (not a secret). Used only to sign for the App Store (.github/workflows/testflight.yml)
+    APP_STORE_TEAM_ID: "N39449B642"
+targets:
+  Datepeek:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources/App
+      - path: Sources/Shared
+      - path: Sources/Localizable.xcstrings
+      - path: Apps/Datepeek/Assets.xcassets
+      - path: Resources/DateSymbols.xcassets
+      - path: Resources/Fonts
+        buildPhase: resources
+      - path: Apps/Datepeek/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    dependencies:
+      - target: DatepeekWidgets
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tech.web-apps.datepeek
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: $(APP_STORE_TEAM_ID)
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Datepeek
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+    info:
+      path: Apps/Datepeek/Info.plist
+      properties:
+        UIAppFonts: [LINESeedJP-Bold.ttf]
+
+  # The control (Control Center, Lock Screen, Action button) and the Home and Lock Screen widget
+  DatepeekWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Sources/Widgets
+      - path: Sources/Shared
+      - path: Sources/Localizable.xcstrings
+      - path: Resources/DateSymbols.xcassets
+      - path: Resources/Fonts
+        buildPhase: resources
+      - path: Apps/DatepeekWidgets/PrivacyInfo.xcprivacy
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tech.web-apps.datepeek.widgets
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: $(APP_STORE_TEAM_ID)
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Datepeek
+        SKIP_INSTALL: YES
+    info:
+      path: Apps/DatepeekWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Datepeek
+        UIAppFonts: [LINESeedJP-Bold.ttf]
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+
+  DatepeekTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests/DatepeekTests
+    dependencies:
+      - target: Datepeek
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tech.web-apps.datepeek.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Datepeek:
+    build:
+      targets:
+        Datepeek: all
+        DatepeekTests: [test]
+    test:
+      targets: [DatepeekTests]

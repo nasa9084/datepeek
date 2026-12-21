@@ -1,0 +1,116 @@
+name: Build
+
+# Build the app (unsigned) and run the tests on a simulator. Nothing is published from here
+# (distribution is TestFlight only: testflight.yml)
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: xcode-27
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Xcode and the project
+        run: .github/scripts/setup.sh
+
+      - name: Build (unsigned)
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          xcodebuild \
+            -project Datepeek.xcodeproj \
+            -scheme Datepeek \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CURRENT_PROJECT_VERSION="$RUN_NUMBER" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build | grep -E '(error|warning:|BUILD)' || true
+          test -d build/Build/Products/Release-iphoneos/Datepeek.app
+
+      # Without a Mac nothing fills the String Catalog from the code. Exporting the localizations does:
+      # Xcode extracts every localizable string and writes Sources/Localizable.xcstrings in place.
+      # A difference is a warning: take the artifact's Localizable.xcstrings over Sources/ and commit it
+      - name: Check the string catalog
+        run: |
+          xcodebuild -exportLocalizations \
+            -project Datepeek.xcodeproj \
+            -localizationPath build/localizations \
+            -exportLanguage ja \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO > build/export-localizations.log 2>&1 || { tail -50 build/export-localizations.log; exit 1; }
+          mkdir -p build/string-catalog
+          cp Sources/Localizable.xcstrings build/string-catalog/
+          if ! git diff --quiet -- Sources/Localizable.xcstrings; then
+            git diff --stat -- Sources/Localizable.xcstrings
+            git diff -- Sources/Localizable.xcstrings | grep -E '^[-+]    "' || true
+            echo "::warning::Sources/Localizable.xcstrings がコードの文言と合っていません。成果物 string-catalog の Localizable.xcstrings で置き換えてください"
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: string-catalog
+          path: build/string-catalog/Localizable.xcstrings
+          if-no-files-found: ignore
+
+      - name: Check the built app
+        run: |
+          APP=build/Build/Products/Release-iphoneos/Datepeek.app
+          get() { /usr/libexec/PlistBuddy -c "Print :$1" "$APP/Info.plist" 2>/dev/null; }
+          fail=0
+          expect() { if [ "$2" != "$3" ]; then echo "::error::$1: 「$3」のはずが「$2」"; fail=1; fi; }
+          expect CFBundleIdentifier "$(get CFBundleIdentifier)" tech.web-apps.datepeek
+          expect CFBundleDisplayName "$(get CFBundleDisplayName)" Datepeek
+          expect UIDeviceFamily:0 "$(get UIDeviceFamily:0)" 1
+          expect UIDeviceFamily:1 "$(get UIDeviceFamily:1)" ""
+          expect ITSAppUsesNonExemptEncryption "$(get ITSAppUsesNonExemptEncryption)" false
+          # The UI's own language; other languages are added to Sources/Localizable.xcstrings
+          expect CFBundleDevelopmentRegion "$(get CFBundleDevelopmentRegion)" ja
+          # What the String Catalog compiled to (Japanese strings equal to their keys may need no file)
+          find "$APP" \( -name '*.lproj' -o -name 'Localizable*' \) -maxdepth 2 | sed "s|$APP/||"
+          # App Store upload needs the icon in the asset catalog
+          expect CFBundleIconName "$(get CFBundleIcons:CFBundlePrimaryIcon:CFBundleIconName)" AppIcon
+          [ -f "$APP/PrivacyInfo.xcprivacy" ] || { echo "::error::PrivacyInfo.xcprivacy がない"; fail=1; }
+          # The control and the widget live in the extension, with the date symbols
+          EXT="$APP/PlugIns/DatepeekWidgets.appex"
+          [ -d "$EXT" ] || { echo "::error::DatepeekWidgets.appex がない"; fail=1; }
+          expect NSExtensionPointIdentifier "$(/usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionPointIdentifier' "$EXT/Info.plist" 2>/dev/null)" com.apple.widgetkit-extension
+          [ -f "$EXT/PrivacyInfo.xcprivacy" ] || { echo "::error::拡張に PrivacyInfo.xcprivacy がない"; fail=1; }
+          [ -f "$EXT/Assets.car" ] || { echo "::error::拡張に Assets.car（日付の記号）がない"; fail=1; }
+          xcrun assetutil --info "$EXT/Assets.car" | jq -r '[.[] | select(.Name? // "" | startswith("date."))] | length' | {
+            read n; echo "date symbols in the extension: $n"; [ "$n" -ge 434 ] || { echo "::error::日付の記号が $n 個しかない（434 個のはず）"; exit 1; }
+          } || fail=1
+          exit $fail
+
+      - name: Test (simulator)
+        run: |
+          UDID=$(xcrun simctl list devices available -j | jq -r '
+            [.devices | to_entries[] | select(.key | contains("iOS")) ]
+            | sort_by(.key | capture("iOS-(?<a>[0-9]+)-(?<b>[0-9]+)") | [(.a | tonumber), (.b | tonumber)])
+            | last | .value | map(select(.name | startswith("iPhone"))) | first | .udid')
+          set -o pipefail
+          xcodebuild \
+            -project Datepeek.xcodeproj \
+            -scheme Datepeek \
+            -destination "id=$UDID" \
+            -derivedDataPath build-test \
+            test 2>&1 | grep -E '(Test Case|EXP|error|failed|passed|TEST)'
