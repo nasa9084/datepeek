@@ -1,0 +1,69 @@
+import SwiftUI
+
+struct ContentView: View {
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    TimelineView(.everyMinute) { context in
+                        TodayView(info: DayInfo(date: context.date))
+                    }
+                    .frame(maxWidth: .infinity)
+                    .listRowBackground(Color.clear)
+                }
+
+                Section("コントロールセンターに追加する") {
+                    Step(number: 1, text: "画面の右上から下へスワイプして、コントロールセンターを開きます。")
+                    Step(number: 2, text: "左上の＋をタップし、「コントロールを追加」をタップします。")
+                    Step(number: 3, text: "「Datepeek」を探して「今日の日付」をタップします。")
+                    Step(number: 4, text: "右下の角をドラッグすると、大きくして文字でも日付と曜日を出せます。")
+                }
+
+                Section {
+                    Text("ロック画面の下のボタンや、アクションボタンにも同じように追加できます。日付が変わってすぐは前の日付のまま見えることがあります。その場合は一度タップすると新しくなります。")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .navigationTitle(Text(verbatim: "Datepeek"))
+        }
+    }
+}
+
+private struct TodayView: View {
+    let info: DayInfo
+
+    var body: some View {
+        VStack(spacing: 4) {
+            Text(info.weekdayText)
+                .font(.custom("LINESeedJP-Bold", size: 22, relativeTo: .title2))
+                .foregroundStyle(.secondary)
+            Text(verbatim: "\(info.day)")
+                .font(.custom("LINESeedJP-Bold", size: 96, relativeTo: .largeTitle))
+            Text(info.date.formatted(.dateTime.year().month(.wide)))
+                .font(.custom("LINESeedJP-Bold", size: 17, relativeTo: .headline))
+                .foregroundStyle(.secondary)
+        }
+        .padding(.vertical, 24)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(info.date.formatted(date: .complete, time: .omitted))
+    }
+}
+
+private struct Step: View {
+    let number: Int
+    let text: LocalizedStringKey
+
+    var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text(verbatim: "\(number)")
+                .font(.headline)
+                .foregroundStyle(.tint)
+            Text(text)
+        }
+    }
+}
+
+#Preview {
+    ContentView()
+}
