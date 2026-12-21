@@ -41,6 +41,7 @@ targets:
         DEVELOPMENT_TEAM: $(APP_STORE_TEAM_ID)
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Datepeek
+        TARGETED_DEVICE_FAMILY: "1"
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
@@ -69,6 +70,7 @@ targets:
         DEVELOPMENT_TEAM: $(APP_STORE_TEAM_ID)
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: Datepeek
+        TARGETED_DEVICE_FAMILY: "1"
         SKIP_INSTALL: YES
     info:
       path: Apps/DatepeekWidgets/Info.plist

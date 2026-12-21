@@ -1,96 +1,96 @@
 {
-  "sourceLanguage": "ja",
-  "version": "1.0",
-  "strings": {
-    "Datepeekを開く": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Datepeek"
+  "sourceLanguage" : "ja",
+  "strings" : {
+    "「Datepeek」を探して「今日の日付」をタップします。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find Datepeek and tap Today's Date."
           }
         }
       }
     },
-    "「Datepeek」を探して「今日の日付」をタップします。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Find Datepeek and tap Today's Date."
+    "Datepeekを開く" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Datepeek"
           }
         }
       }
     },
-    "コントロールセンターに追加する": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add to Control Center"
+    "コントロールセンターに追加する" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to Control Center"
           }
         }
       }
     },
-    "ロック画面の下のボタンや、アクションボタンにも同じように追加できます。日付が変わってすぐは前の日付のまま見えることがあります。その場合は一度タップすると新しくなります。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You can add it to the buttons at the bottom of the Lock Screen or to the Action button in the same way. Just after midnight it may still show the previous day; tap it once to update it."
+    "ロック画面の下のボタンや、アクションボタンにも同じように追加できます。日付が変わってすぐは前の日付のまま見えることがあります。その場合は一度タップすると新しくなります。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can add it to the buttons at the bottom of the Lock Screen or to the Action button in the same way. Just after midnight it may still show the previous day; tap it once to update it."
           }
         }
       }
     },
-    "今日の日付": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Today's Date"
+    "今日の日付" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today's Date"
           }
         }
       }
     },
-    "今日の日付と曜日を表示します。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Shows today's date and day of the week."
+    "今日の日付と曜日を表示します。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows today's date and day of the week."
           }
         }
       }
     },
-    "右下の角をドラッグすると、大きくして文字でも日付と曜日を出せます。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Drag its bottom-right corner to make it larger and show the date and day as text too."
+    "右下の角をドラッグすると、大きくして文字でも日付と曜日を出せます。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag its bottom-right corner to make it larger and show the date and day as text too."
           }
         }
       }
     },
-    "左上の＋をタップし、「コントロールを追加」をタップします。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tap + at the top left, then tap Add a Control."
+    "左上の＋をタップし、「コントロールを追加」をタップします。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap + at the top left, then tap Add a Control."
           }
         }
       }
     },
-    "画面の右上から下へスワイプして、コントロールセンターを開きます。": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Swipe down from the top-right corner of the screen to open Control Center."
+    "画面の右上から下へスワイプして、コントロールセンターを開きます。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swipe down from the top-right corner of the screen to open Control Center."
           }
         }
       }
     }
-  }
+  },
+  "version" : "1.0"
 }

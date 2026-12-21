@@ -25,7 +25,7 @@ struct ContentView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            .navigationTitle("Datepeek")
+            .navigationTitle(Text(verbatim: "Datepeek"))
         }
     }
 }
