@@ -17,8 +17,8 @@ SIZE = 1024
 CENTER = SIZE / 2
 RADIUS = 384          # of the glass control
 RIM = 11              # width of its bright edge
-WEEKDAY, DAY = "火", "22"
-WEEKDAY_HEIGHT, DAY_HEIGHT, GAP = 172, 238, 62
+WEEKDAY, DAY = "TUE", "22"  # English reads in every language; one icon serves them all
+WEEKDAY_HEIGHT, DAY_HEIGHT, GAP = 120, 250, 56
 
 Y, X = np.mgrid[0:SIZE, 0:SIZE] + 0.5
 DISTANCE = np.hypot(X - CENTER, Y - CENTER)

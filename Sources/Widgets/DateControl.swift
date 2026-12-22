@@ -11,7 +11,7 @@ struct DateControl: ControlWidget {
 
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: Self.kind, provider: Provider()) { info in
-            ControlWidgetButton(action: OpenDatepeekIntent()) {
+            ControlWidgetButton(action: RefreshDateIntent()) {
                 Label {
                     Text(info.dateText)
                     Text(info.weekdayText)

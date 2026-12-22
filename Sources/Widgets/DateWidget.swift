@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 import WidgetKit
 
@@ -11,12 +12,14 @@ struct DateWidget: Widget {
 
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: Self.kind, provider: Provider()) { entry in
-            DateWidgetView(info: DayInfo(date: entry.date))
+            TappableDateWidgetView(info: DayInfo(date: entry.date))
                 .containerBackground(.fill.tertiary, for: .widget)
         }
         .configurationDisplayName("今日の日付")
         .description("今日の日付と曜日を表示します。")
         .supportedFamilies([.systemSmall, .accessoryCircular, .accessoryRectangular, .accessoryInline])
+        // The margins are added inside the button instead
+        .contentMarginsDisabled()
     }
 
     struct Entry: TimelineEntry {
@@ -45,41 +48,31 @@ struct DateWidget: Widget {
     }
 }
 
-struct DateWidgetView: View {
+/// The widget as one button, margins included: a tap anywhere else on a widget opens the app.
+/// (The inline widget above the clock cannot have a button, so it still does.)
+private struct TappableDateWidgetView: View {
     let info: DayInfo
     @Environment(\.widgetFamily) private var family
+    @Environment(\.widgetContentMargins) private var margins
 
     var body: some View {
-        switch family {
-        case .accessoryInline:
-            Text(verbatim: "\(info.dateText) \(info.weekdayText)")
-        case .accessoryCircular:
-            ZStack {
-                AccessoryWidgetBackground()
-                Image(info.symbolName)
-                    .font(.system(size: 22))
+        if family == .accessoryInline {
+            DateWidgetView(info: info)
+        } else {
+            Button(intent: RefreshDateIntent()) {
+                DateWidgetView(info: info)
+                    .padding(margins)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .contentShape(Rectangle())
             }
-        case .accessoryRectangular:
-            VStack(alignment: .leading) {
-                Text(info.dateText)
-                    .font(.custom("LINESeedJP-Bold", size: 22, relativeTo: .title))
-                Text(info.weekdayText)
-                    .font(.custom("LINESeedJP-Bold", size: 15, relativeTo: .body))
-                    .foregroundStyle(.secondary)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-        default:
-            VStack(spacing: 2) {
-                Text(info.weekdayText)
-                    .font(.custom("LINESeedJP-Bold", size: 17, relativeTo: .headline))
-                    .foregroundStyle(.secondary)
-                Text(verbatim: "\(info.day)")
-                    .font(.custom("LINESeedJP-Bold", size: 56, relativeTo: .largeTitle))
-                    .minimumScaleFactor(0.5)
-                Text(info.date.formatted(.dateTime.year().month(.wide)))
-                    .font(.custom("LINESeedJP-Bold", size: 13, relativeTo: .caption))
-                    .foregroundStyle(.secondary)
-            }
+            .buttonStyle(StillButtonStyle())
         }
+    }
+}
+
+/// Shows no reaction to being pressed
+private struct StillButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
     }
 }

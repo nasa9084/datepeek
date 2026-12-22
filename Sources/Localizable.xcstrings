@@ -11,16 +11,6 @@
         }
       }
     },
-    "Datepeekを開く" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Datepeek"
-          }
-        }
-      }
-    },
     "コントロールセンターに追加する" : {
       "localizations" : {
         "en" : {
@@ -77,6 +67,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tap + at the top left, then tap Add a Control."
+          }
+        }
+      }
+    },
+    "日付を新しくする" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refresh the Date"
           }
         }
       }

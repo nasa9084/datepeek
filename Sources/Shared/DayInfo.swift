@@ -8,8 +8,10 @@ struct DayInfo: Equatable, Sendable {
     let weekday: Int
     /// The date this was made from
     let date: Date
+    /// The language and region of the texts below
+    let locale: Locale
 
-    init(date: Date = .now, calendar: Calendar = .autoupdatingCurrent) {
+    init(date: Date = .now, calendar: Calendar = .autoupdatingCurrent, locale: Locale = .autoupdatingCurrent) {
         // Days and weekdays come from the Gregorian calendar whatever the user's calendar is:
         // the symbols are drawn for its 31 days and 7 weekdays
         var gregorian = Calendar(identifier: .gregorian)
@@ -18,6 +20,7 @@ struct DayInfo: Equatable, Sendable {
         self.day = parts.day ?? 1
         self.weekday = parts.weekday ?? 1
         self.date = date
+        self.locale = locale
     }
 
     /// Name of the custom symbol that draws this day and weekday (Resources/DateSymbols.xcassets,
@@ -37,12 +40,17 @@ struct DayInfo: Equatable, Sendable {
 
     /// "12月22日" / "Dec 22"
     var dateText: String {
-        date.formatted(.dateTime.month(.abbreviated).day())
+        date.formatted(.dateTime.month(.abbreviated).day().locale(locale))
     }
 
     /// "火曜日" / "Tuesday"
     var weekdayText: String {
-        date.formatted(.dateTime.weekday(.wide))
+        date.formatted(.dateTime.weekday(.wide).locale(locale))
+    }
+
+    /// "2026年12月" / "December 2026"
+    var monthText: String {
+        date.formatted(.dateTime.year().month(.wide).locale(locale))
     }
 
     /// The next midnight, when the shown date goes out of date
