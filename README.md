@@ -27,7 +27,7 @@ xcodegen generate
 open Datepeek.xcodeproj
 ```
 
-To change the symbols or the icon, edit the script and run it again (`pip install fonttools pillow`):
+To change the symbols or the icon, edit the script and run it again (`pip install fonttools pillow numpy`):
 
 ```sh
 python3 tools/make-symbols.py
