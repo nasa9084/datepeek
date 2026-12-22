@@ -1,0 +1,54 @@
+name: Screenshots
+
+# Takes the App Store screenshots; the images are in the "screenshots-<display>-<language>" artifacts.
+# Runs by hand, and on PRs that change the screenshot setup itself
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - Tests/Screenshots/**
+      - .github/scripts/take-screenshots.sh
+      - .github/workflows/screenshots.yml
+
+permissions: {}
+
+concurrency:
+  group: screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screenshots:
+    name: screenshots (${{ matrix.display }}, ${{ matrix.language }})
+    runs-on: xcode-27
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [ja]
+        display: [medium]
+        include:
+          # "iPhone with Dynamic Island (medium display)", the set App Store Connect requires
+          - display: medium
+            device: "Pro$"
+    permissions:
+      contents: read
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Xcode and the project
+        run: .github/scripts/setup.sh
+
+      - name: Take the screenshots
+        env:
+          DEVICE: ${{ matrix.device }}
+          LANGUAGE: ${{ matrix.language }}
+        run: .github/scripts/take-screenshots.sh "$DEVICE" "$LANGUAGE"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: screenshots-${{ matrix.display }}-${{ matrix.language }}
+          path: build/screenshots/*
+          if-no-files-found: ignore

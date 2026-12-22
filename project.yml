@@ -94,6 +94,19 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: tech.web-apps.datepeek.tests
         GENERATE_INFOPLIST_FILE: YES
+
+  # Takes the App Store screenshots (.github/workflows/screenshots.yml)
+  ScreenshotUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - Tests/Screenshots
+    dependencies:
+      - target: Datepeek
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tech.web-apps.datepeek.tests.screenshots
+        GENERATE_INFOPLIST_FILE: YES
 schemes:
   Datepeek:
     build:
@@ -102,3 +115,10 @@ schemes:
         DatepeekTests: [test]
     test:
       targets: [DatepeekTests]
+  Screenshots:
+    build:
+      targets:
+        Datepeek: all
+        ScreenshotUITests: [test]
+    test:
+      targets: [ScreenshotUITests]
