@@ -16,7 +16,6 @@ final class WidgetPictureTests: XCTestCase {
         for language in ["ja_JP", "en_US"] {
             let info = DayInfo(date: date, locale: Locale(identifier: language))
             try save(grid { SmallDateView(info: info) }, as: "small-\(language)")
-            try save(grid { OldSmallDateView(info: info) }, as: "old-\(language)")
         }
     }
 
@@ -46,23 +45,5 @@ final class WidgetPictureTests: XCTestCase {
         let png = try XCTUnwrap(renderer.uiImage?.pngData())
         guard let folder = ProcessInfo.processInfo.environment["PICTURE_DIR"] else { return }
         try png.write(to: URL(fileURLWithPath: folder).appendingPathComponent("\(name).png"))
-    }
-}
-
-// TEMPORARY: build 3's layout, to see the reported cut off text
-private struct OldSmallDateView: View {
-    let info: DayInfo
-    var body: some View {
-        VStack(spacing: 2) {
-            Text(info.weekdayText)
-                .font(.custom("LINESeedJP-Bold", size: 17, relativeTo: .headline))
-                .foregroundStyle(.secondary)
-            Text(verbatim: "\(info.day)")
-                .font(.custom("LINESeedJP-Bold", size: 56, relativeTo: .largeTitle))
-                .minimumScaleFactor(0.5)
-            Text(info.monthText)
-                .font(.custom("LINESeedJP-Bold", size: 13, relativeTo: .caption))
-                .foregroundStyle(.secondary)
-        }
     }
 }
