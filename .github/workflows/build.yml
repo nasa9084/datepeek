@@ -108,9 +108,19 @@ jobs:
             | sort_by(.key | capture("iOS-(?<a>[0-9]+)-(?<b>[0-9]+)") | [(.a | tonumber), (.b | tonumber)])
             | last | .value | map(select(.name | startswith("iPhone"))) | first | .udid')
           set -o pipefail
+          # The tests draw the widget into this folder (xcodebuild passes TEST_RUNNER_ variables on)
+          export TEST_RUNNER_PICTURE_DIR="$PWD/build/widget-pictures"
+          mkdir -p "$TEST_RUNNER_PICTURE_DIR"
           xcodebuild \
             -project Datepeek.xcodeproj \
             -scheme Datepeek \
             -destination "id=$UDID" \
             -derivedDataPath build-test \
             test 2>&1 | grep -E '(Test Case|EXP|error|failed|passed|TEST)'
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: widget-pictures
+          path: build/widget-pictures/*.png
+          if-no-files-found: ignore

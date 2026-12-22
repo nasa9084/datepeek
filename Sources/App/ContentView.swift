@@ -40,7 +40,7 @@ private struct TodayView: View {
                 .foregroundStyle(.secondary)
             Text(verbatim: "\(info.day)")
                 .font(.custom("LINESeedJP-Bold", size: 96, relativeTo: .largeTitle))
-            Text(info.date.formatted(.dateTime.year().month(.wide)))
+            Text(info.monthText)
                 .font(.custom("LINESeedJP-Bold", size: 17, relativeTo: .headline))
                 .foregroundStyle(.secondary)
         }
