@@ -1,3 +1,4 @@
+import AppIntents
 import SwiftUI
 import WidgetKit
 
@@ -11,12 +12,14 @@ struct DateWidget: Widget {
 
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: Self.kind, provider: Provider()) { entry in
-            DateWidgetView(info: DayInfo(date: entry.date))
+            TappableDateWidgetView(info: DayInfo(date: entry.date))
                 .containerBackground(.fill.tertiary, for: .widget)
         }
         .configurationDisplayName("今日の日付")
         .description("今日の日付と曜日を表示します。")
         .supportedFamilies([.systemSmall, .accessoryCircular, .accessoryRectangular, .accessoryInline])
+        // The margins are added inside the button instead
+        .contentMarginsDisabled()
     }
 
     struct Entry: TimelineEntry {
@@ -42,5 +45,34 @@ struct DateWidget: Widget {
                 policy: .after(tomorrowMidnight)
             ))
         }
+    }
+}
+
+/// The widget as one button, margins included: a tap anywhere else on a widget opens the app.
+/// (The inline widget above the clock cannot have a button, so it still does.)
+private struct TappableDateWidgetView: View {
+    let info: DayInfo
+    @Environment(\.widgetFamily) private var family
+    @Environment(\.widgetContentMargins) private var margins
+
+    var body: some View {
+        if family == .accessoryInline {
+            DateWidgetView(info: info)
+        } else {
+            Button(intent: RefreshDateIntent()) {
+                DateWidgetView(info: info)
+                    .padding(margins)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(StillButtonStyle())
+        }
+    }
+}
+
+/// Shows no reaction to being pressed
+private struct StillButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
     }
 }
