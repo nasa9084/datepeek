@@ -58,4 +58,10 @@ struct DayInfo: Equatable, Sendable {
         calendar.nextDate(after: date, matching: DateComponents(hour: 0, minute: 0, second: 0), matchingPolicy: .nextTime)
             ?? date.addingTimeInterval(24 * 60 * 60)
     }
+
+    /// When to next bring the control and the widget up to date: at midnight, and every hour before
+    /// it so that a reload the system skipped at midnight is made up for soon after
+    static func nextRefresh(after date: Date = .now, calendar: Calendar = .autoupdatingCurrent) -> Date {
+        min(nextMidnight(after: date, calendar: calendar), date.addingTimeInterval(60 * 60))
+    }
 }

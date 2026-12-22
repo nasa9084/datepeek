@@ -48,6 +48,9 @@ targets:
     info:
       path: Apps/Datepeek/Info.plist
       properties:
+        # Lets the system wake the app after midnight to update the control (DatepeekApp.swift)
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [tech.web-apps.datepeek.refresh]
         UIAppFonts: [LINESeedJP-Bold.ttf]
 
   # The control (Control Center, Lock Screen, Action button) and the Home and Lock Screen widget
