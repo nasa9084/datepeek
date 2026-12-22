@@ -13,36 +13,41 @@ final class ScreenshotTests: XCTestCase {
     func testAControlCenter() {
         app.launch()
         sleep(3)
-        look("10-app")
-
         XCUIDevice.shared.press(.home)
         sleep(2)
         openControlCenter()
-        look("11-cc")
+        springboard.buttons["コントロールを追加"].firstMatch.tap()
+        sleep(2)
+        addControl(10)
+        addControl(20)
+        // Make the first one larger: drag its bottom right corner
+        let from = springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.268, dy: 0.172))
+        let to = springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.45, dy: 0.172))
+        from.press(forDuration: 0.3, thenDragTo: to)
+        sleep(2)
+        look("30-resized")
+        springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.86)).tap()
+        sleep(2)
+        look("31-done")
+    }
 
-        for label in ["コントロールを追加", "追加", "編集", "Add Controls", "Edit"] {
-            let b = springboard.buttons[label].firstMatch
-            if b.exists && b.isHittable { b.tap(); break }
-        }
-        sleep(2)
-        look("12-cc-plus")
-        // The + at the top left, wherever the tree does not name it
-        springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.09, dy: 0.09)).tap()
-        sleep(2)
-        look("13-cc-plus-by-place")
-        for label in ["コントロールを追加", "Add a Control"] {
-            let b = springboard.descendants(matching: .any)[label].firstMatch
-            if b.exists { b.tap(); break }
-        }
+    private func addControl(_ n: Int) {
+        springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.916)).tap()
         sleep(3)
-        look("14-cc-gallery")
+        look("\(n)-gallery")
         let field = springboard.searchFields.firstMatch
         if field.waitForExistence(timeout: 3) {
             field.tap()
             field.typeText("Datepeek")
             sleep(3)
         }
-        look("15-cc-search")
+        look("\(n + 1)-search")
+        let found = springboard.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "今日の日付")).firstMatch
+        if found.exists { found.tap() } else {
+            springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.32)).tap()
+        }
+        sleep(3)
+        look("\(n + 2)-added")
     }
 
     func testBWidget() {
@@ -50,29 +55,26 @@ final class ScreenshotTests: XCTestCase {
         sleep(1)
         XCUIDevice.shared.press(.home)
         sleep(2)
-        look("20-home")
         springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72)).press(forDuration: 2.5)
         sleep(2)
-        look("21-home-edit")
-        for label in ["編集", "Edit"] {
-            let b = springboard.buttons[label].firstMatch
-            if b.exists { b.tap(); break }
-        }
+        springboard.buttons["編集"].firstMatch.tap()
         sleep(2)
-        look("22-home-menu")
-        for label in ["ウィジェットを追加", "Add Widget"] {
-            let b = springboard.buttons[label].firstMatch
-            if b.exists { b.tap(); break }
-        }
-        sleep(4)
-        look("23-gallery")
+        springboard.buttons["ウィジェットを追加"].firstMatch.tap()
         let field = springboard.searchFields.firstMatch
-        if field.waitForExistence(timeout: 5) {
-            field.tap()
-            field.typeText("Datepeek")
-            sleep(3)
-        }
-        look("24-gallery-search")
+        XCTAssertTrue(field.waitForExistence(timeout: 10))
+        field.tap()
+        field.typeText("Datepeek")
+        sleep(3)
+        springboard.cells["Datepeek"].firstMatch.tap()
+        sleep(3)
+        look("40-widget")
+        let add = springboard.buttons.matching(NSPredicate(format: "label CONTAINS %@", "ウィジェットを追加")).firstMatch
+        if add.exists { add.tap() }
+        sleep(3)
+        look("41-widget-added")
+        XCUIDevice.shared.press(.home)
+        sleep(2)
+        look("42-home")
     }
 
     private func openControlCenter() {
