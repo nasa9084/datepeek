@@ -14,7 +14,7 @@ final class ScreenshotTests: XCTestCase {
         continueAfterFailure = false
     }
 
-    /// The date twice, as text and as a symbol, among some of the system's controls.
+    /// The date twice, as text and as a symbol, next to one of the system's controls.
     func testControlCenter() {
         // The control is in the gallery only after the app has been opened once
         app.launch()
@@ -33,10 +33,8 @@ final class ScreenshotTests: XCTestCase {
         widenFirstControl()
         look("91-widened")
         addControl(Self.controlIdentifier)
+        // Most of the system's other controls are missing or drawn blank on the simulator
         addControl("com.apple.BarcodeScanner.button")
-        for name in ["Sleep", "Chill", "Productivity", "Wellbeing"] {
-            addControl("com.apple.AdaptiveMusicApp.\(name)Control")
-        }
         look("92-all-controls")
 
         // A tap on the empty part of the grid ends editing

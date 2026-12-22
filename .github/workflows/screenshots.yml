@@ -24,11 +24,13 @@ jobs:
       fail-fast: false
       matrix:
         language: [ja, en]
-        display: [medium]
+        display: [medium, large]
         include:
           # "iPhone with Dynamic Island (medium display)", the set App Store Connect requires
           - display: medium
             device: "Pro$"
+          - display: large
+            device: "Pro Max$"
     permissions:
       contents: read
     timeout-minutes: 60

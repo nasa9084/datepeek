@@ -56,7 +56,7 @@ xcrun simctl boot "$UDID"
 xcrun simctl bootstatus "$UDID" -b >/dev/null
 # A clean status bar (Apple's usual 9:41, full battery and signal)
 xcrun simctl status_bar "$UDID" override --time "9:41" --dataNetwork wifi --wifiMode active --wifiBars 3 \
-  --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
+  --cellularMode active --cellularBars 4 --operatorName '' --batteryState discharging --batteryLevel 100
 
 # The simulator sometimes fails to launch the app ("did not return a process handle"); run the test again once then
 xcodebuild test-without-building "${destination[@]}" -retry-tests-on-failure -test-iterations 2 \
