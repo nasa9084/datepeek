@@ -33,4 +33,16 @@ final class DayInfoTests: XCTestCase {
         XCTAssertEqual(calendar.dateComponents([.year, .month, .day, .hour, .minute], from: midnight),
                        DateComponents(year: 2027, month: 1, day: 1, hour: 0, minute: 0))
     }
+
+    func testNextRefresh() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(identifier: "Asia/Tokyo"))
+        func at(_ day: Int, _ hour: Int, _ minute: Int) throws -> Date {
+            try XCTUnwrap(calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour, minute: minute)))
+        }
+        // In an hour, but never past midnight
+        XCTAssertEqual(DayInfo.nextRefresh(after: try at(22, 14, 30), calendar: calendar), try at(22, 15, 30))
+        XCTAssertEqual(DayInfo.nextRefresh(after: try at(22, 23, 30), calendar: calendar), try at(23, 0, 0))
+        XCTAssertEqual(DayInfo.nextRefresh(after: try at(23, 0, 0), calendar: calendar), try at(23, 1, 0))
+    }
 }

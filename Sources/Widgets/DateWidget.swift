@@ -7,6 +7,8 @@ import WidgetKit
 /// Controls have no timeline: the system reloads them when they are used or when the app asks.
 /// This widget's timeline does end at midnight, so when the system asks for the next one it also
 /// asks Control Center to reload the control (only while this widget is placed somewhere).
+/// Nothing runs when the widget moves on to its next entry, so the timeline has to end there: the
+/// midnight entry is only what shows until the system asks.
 struct DateWidget: Widget {
     static let kind = "tech.web-apps.datepeek.date-widget"
 
@@ -39,10 +41,9 @@ struct DateWidget: Widget {
             ControlCenter.shared.reloadControls(ofKind: DateControl.kind)
             let now = Date.now
             let midnight = DayInfo.nextMidnight(after: now)
-            let tomorrowMidnight = DayInfo.nextMidnight(after: midnight)
             completion(Timeline(
                 entries: [Entry(date: now), Entry(date: midnight)],
-                policy: .after(tomorrowMidnight)
+                policy: .after(DayInfo.nextRefresh(after: now))
             ))
         }
     }
