@@ -2,3 +2,5 @@
 Datepeek.xcodeproj/
 # Build output
 build/
+# Python bytecode from tools/
+__pycache__/

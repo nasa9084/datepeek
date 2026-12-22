@@ -32,7 +32,7 @@ CAPLINE, BASELINE = 76.0, 146.0
 MIDDLE = (CAPLINE + BASELINE) / 2
 NUMBER_HEIGHT = 50.0   # height of the digits
 WEEKDAY_HEIGHT = {"ja": 36.0, "en": 24.0}  # height of the weekday's ink
-GAP = 6.0
+GAP = 12.0             # between the weekday and the day; 6 looked stuck together on a device
 PAD = 2.0              # space between the ink and the margins
 MARGIN_LEFT = {"Ultralight": 221.0, "Regular": 421.0, "Black": 621.0}
 
