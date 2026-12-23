@@ -24,6 +24,14 @@ struct ContentView: View {
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
+
+                Section {
+                    Text("ショートカットアプリのオートメーションで、毎日0時に「日付を新しくする」（Datepeek）を実行します。確認なしの実行と、画面ロック中の実行も許可しておきます。")
+                } header: {
+                    Text("0時に日付を書き換える")
+                } footer: {
+                    Text("日付をいつ書き換えるかはiOSが決めるため、何もしないと朝まで前の日付が残ることがあります。")
+                }
             }
             .navigationTitle(Text(verbatim: "Datepeek"))
         }
