@@ -86,6 +86,8 @@ jobs:
           # Without these the app cannot update the control after midnight
           expect UIBackgroundModes:0 "$(get UIBackgroundModes:0)" fetch
           expect BGTaskSchedulerPermittedIdentifiers:0 "$(get BGTaskSchedulerPermittedIdentifiers:0)" tech.web-apps.datepeek.refresh
+          # The action that an automation in Shortcuts runs at midnight
+          grep -q UpdateDateIntent "$APP/Metadata.appintents/extract.actionsdata" || { echo "::error::ショートカットのアクション（UpdateDateIntent）がない"; fail=1; }
           # The UI's own language; other languages are added to Sources/Localizable.xcstrings
           expect CFBundleDevelopmentRegion "$(get CFBundleDevelopmentRegion)" ja
           # What the String Catalog compiled to (Japanese strings equal to their keys may need no file)

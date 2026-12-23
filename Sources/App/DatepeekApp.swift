@@ -5,7 +5,7 @@ import WidgetKit
 @main
 struct DatepeekApp: App {
     /// Also in BGTaskSchedulerPermittedIdentifiers (project.yml)
-    private static let refreshTask = "tech.web-apps.datepeek.refresh"
+    private nonisolated static let refreshTask = "tech.web-apps.datepeek.refresh"
 
     @Environment(\.scenePhase) private var scenePhase
 
@@ -31,12 +31,13 @@ struct DatepeekApp: App {
         }
     }
 
-    private static func reload() {
+    /// Asks the system to reload the control and the widget. Also what the Shortcuts action does
+    nonisolated static func reload() {
         ControlCenter.shared.reloadControls(ofKind: "tech.web-apps.datepeek.date")
         WidgetCenter.shared.reloadAllTimelines()
     }
 
-    private static func scheduleRefresh() {
+    private nonisolated static func scheduleRefresh() {
         let request = BGAppRefreshTaskRequest(identifier: refreshTask)
         request.earliestBeginDate = DayInfo.nextMidnight()
         // Fails where background refresh is turned off or not available, such as on the simulator

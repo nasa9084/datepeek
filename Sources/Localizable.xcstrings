@@ -1,6 +1,16 @@
 {
   "sourceLanguage" : "ja",
   "strings" : {
+    "0時に日付を書き換える" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update the Date at Midnight"
+          }
+        }
+      }
+    },
     "「Datepeek」を探して「今日の日付」をタップします。" : {
       "localizations" : {
         "en" : {
@@ -11,12 +21,32 @@
         }
       }
     },
+    "コントロールとウィジェットの日付を今日に書き換えます。毎日0時に実行するオートメーションで使います。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates the date in the control and the widget. Meant for an automation that runs at midnight every day."
+          }
+        }
+      }
+    },
     "コントロールセンターに追加する" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add to Control Center"
+          }
+        }
+      }
+    },
+    "ショートカットアプリのオートメーションで、毎日0時に「日付を新しくする」（Datepeek）を実行します。確認なしの実行と、画面ロック中の実行も許可しておきます。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the Shortcuts app, make an automation that runs Refresh the Date (Datepeek) at 0:00 (12:00 AM) every day. Let it run without asking and while the iPhone is locked."
           }
         }
       }
@@ -67,6 +97,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tap + at the top left, then tap Add a Control."
+          }
+        }
+      }
+    },
+    "日付をいつ書き換えるかはiOSが決めるため、何もしないと朝まで前の日付が残ることがあります。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS decides when the date is updated, so without this the previous day may stay until morning."
           }
         }
       }
