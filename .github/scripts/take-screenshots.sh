@@ -75,3 +75,8 @@ jq -r '.[].attachments[] | [.exportedFileName, .suggestedHumanReadableName] | @t
       if [[ "$base" =~ ^[0-9][0-9]-[a-z-]+$ ]]; then cp "build/attachments/$file" "build/screenshots/$base.${file##*.}"; fi
     done
 ls -l build/screenshots
+# A failed test does not stop the script above, so that its pictures are exported too
+for name in 01-control-center 02-home-screen 03-app; do
+  [ -f "build/screenshots/$name.png" ] || { echo "::error::$name.png was not taken"; missing=1; }
+done
+[ -z "${missing:-}" ]

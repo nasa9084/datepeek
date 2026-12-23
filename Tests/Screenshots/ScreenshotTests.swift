@@ -24,8 +24,8 @@ final class ScreenshotTests: XCTestCase {
         sleep(2)
 
         openControlCenter()
-        tap(button: ["コントロールを追加", "Add a Control", "Add Control", "Add Controls"], orAt: CGVector(dx: 0.13, dy: 0.043))
-        sleep(2)
+        tapAddControl()
+        look("90-editing")
         removeAllControls()
 
         addControl(Self.controlIdentifier)
@@ -106,10 +106,13 @@ final class ScreenshotTests: XCTestCase {
     }
 
     private func addControl(_ identifier: String) {
-        // "Add a Control" at the bottom is not always in the element tree
-        springboard.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.916)).tap()
         let control = springboard.buttons[identifier].firstMatch
-        if !control.waitForExistence(timeout: 10) {
+        // A tap that misses the button ends editing; the next one starts it again, and the one after opens the gallery
+        for _ in 0..<5 where !control.exists {
+            tapAddControl()
+            _ = control.waitForExistence(timeout: 5)
+        }
+        if !control.exists {
             look("99-control-not-found")
             XCTFail("\(identifier) is not in the gallery")
         }
@@ -119,34 +122,39 @@ final class ScreenshotTests: XCTestCase {
         sleep(3)
     }
 
+    /// Taps the plus sign at the top left, which starts editing, or the button at the bottom while editing,
+    /// which opens the gallery. Both have the same label.
+    private func tapAddControl() {
+        tap(button: ["コントロールを追加", "Add a Control", "Add Control", "Add Controls"])
+        sleep(2)
+    }
+
     /// Drags the handle at the bottom right of the first control one column to the right.
     private func widenFirstControl() {
         let delete = springboard.buttons["DeleteButton"].firstMatch
         XCTAssertTrue(delete.waitForExistence(timeout: 5))
-        // The remove button sits on the top left corner of the control, which is 74 points wide,
-        // and the columns are about 86 points apart
+        // The remove button sits on the top left corner of the control, which is 74 points wide
+        // where the columns are about 86 points apart, on a screen 402 points wide
+        let scale = springboard.frame.width / 402
         let corner = springboard.coordinate(withNormalizedOffset: .zero)
             .withOffset(CGVector(dx: delete.frame.midX, dy: delete.frame.midY))
-        let handle = corner.withOffset(CGVector(dx: 55, dy: 57))
+        let handle = corner.withOffset(CGVector(dx: 55 * scale, dy: 57 * scale))
         handle.press(
             forDuration: 0.1,
-            thenDragTo: handle.withOffset(CGVector(dx: 95, dy: 0)),
+            thenDragTo: handle.withOffset(CGVector(dx: 95 * scale, dy: 0)),
             withVelocity: .slow,
             thenHoldForDuration: 0.5
         )
         sleep(2)
     }
 
-    private func tap(button labels: [String], orAt place: CGVector? = nil) {
+    private func tap(button labels: [String]) {
         let button = springboard.buttons.matching(NSPredicate(format: "label IN %@", labels)).firstMatch
-        if button.waitForExistence(timeout: 5) {
-            button.tap()
-        } else if let place {
-            springboard.coordinate(withNormalizedOffset: place).tap()
-        } else {
+        if !button.waitForExistence(timeout: 5) {
             look("99-button-not-found")
             XCTFail("No button labelled \(labels)")
         }
+        button.tap()
     }
 
     private func look(_ name: String) {
