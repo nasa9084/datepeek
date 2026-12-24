@@ -43,10 +43,19 @@
 <li>Find Datepeek and tap Today's Date.</li>
 </ol>
 
+<h2 id="midnight">Update the date at midnight</h2>
+<p>An automation in the Shortcuts app can update the control and the widget when the date changes. You set it up once.</p>
+<ol>
+<li>In the Shortcuts app, make a Time of Day automation for 0:00 (12:00 AM), every day.</li>
+<li>Let it run without asking.</li>
+<li>Add the action Refresh the Date from Datepeek.</li>
+<li>If the shortcut's settings have an option to allow running when locked, turn it on.</li>
+</ol>
+
 <h2 id="faq">FAQ</h2>
 <dl>
 <dt>It still shows yesterday after midnight.</dt>
-<dd>iOS decides when controls in Control Center are updated. If it still shows the previous day, tap it once to update it. Keeping a Datepeek widget on the Home Screen or Lock Screen also helps it update when the date changes.</dd>
+<dd>iOS decides when controls in Control Center are updated, so the previous day may stay for a while after midnight. Tap the control once to update it. To have it change at midnight, use <a href="#midnight">an automation in Shortcuts</a>.</dd>
 <dt>Which language is the day shown in?</dt>
 <dd>In Japanese when your iPhone's language is Japanese, and in English otherwise.</dd>
 </dl>
