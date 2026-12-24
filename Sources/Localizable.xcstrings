@@ -41,6 +41,16 @@
         }
       }
     },
+    "ショートカットを追加" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add the Shortcut"
+          }
+        }
+      }
+    },
     "ショートカットアプリのオートメーションで、毎日0時に「日付を新しくする」（Datepeek）を実行します。確認なしの実行と、画面ロック中の実行も許可しておきます。" : {
       "localizations" : {
         "en" : {
@@ -57,6 +67,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "You can add it to the buttons at the bottom of the Lock Screen or to the Action button in the same way. Just after midnight it may still show the previous day; tap it once to update it."
+          }
+        }
+      }
+    },
+    "下のボタンで、毎日0時に日付を新しくするショートカットを追加します。追加したら、ショートカットアプリでオートメーションをオンにして、画面ロック中の実行も許可してください。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The button below adds a shortcut that updates the date at midnight every day. After adding it, turn on its automation in the Shortcuts app, and allow it to run while the iPhone is locked."
           }
         }
       }

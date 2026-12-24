@@ -1,6 +1,10 @@
 import SwiftUI
 
 struct ContentView: View {
+    /// Runs `UpdateDateIntent` at 0:00 every day. Shared from the Shortcuts app; the automation in it is
+    /// off until the person who adds it turns it on
+    private static let midnightShortcut = URL(string: "https://www.icloud.com/shortcuts/075978d212384d6bbabc64699f9c5716")!
+
     var body: some View {
         NavigationStack {
             List {
@@ -26,7 +30,15 @@ struct ContentView: View {
                 }
 
                 Section {
-                    Text("ショートカットアプリのオートメーションで、毎日0時に「日付を新しくする」（Datepeek）を実行します。確認なしの実行と、画面ロック中の実行も許可しておきます。")
+                    // Before iOS 27 a shared shortcut cannot carry its automation
+                    if #available(iOS 27.0, *) {
+                        Text("下のボタンで、毎日0時に日付を新しくするショートカットを追加します。追加したら、ショートカットアプリでオートメーションをオンにして、画面ロック中の実行も許可してください。")
+                        Link(destination: Self.midnightShortcut) {
+                            Label("ショートカットを追加", systemImage: "plus.square.on.square")
+                        }
+                    } else {
+                        Text("ショートカットアプリのオートメーションで、毎日0時に「日付を新しくする」（Datepeek）を実行します。確認なしの実行と、画面ロック中の実行も許可しておきます。")
+                    }
                 } header: {
                     Text("0時に日付を書き換える")
                 } footer: {
