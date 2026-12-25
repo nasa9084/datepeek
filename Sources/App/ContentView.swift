@@ -39,7 +39,7 @@ struct ContentView: View {
                         Link(destination: Self.midnightShortcut) {
                             Label("ショートカットを追加", systemImage: "plus.square.on.square")
                         }
-                        Step(number: 2, text: "ショートカットを追加したら、オートメーションの一覧で「Datepeek」のスイッチをオンにします。")
+                        Step(number: 2, text: "オートメーションの一覧で「Datepeek」のスイッチをオンにします。")
                         Link(destination: Self.automations) {
                             Label("オートメーションの一覧を開く", systemImage: "switch.2")
                         }
