@@ -21,6 +21,16 @@
         }
       }
     },
+    "オートメーションの一覧で「Datepeek」のスイッチをオンにします。" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on the switch for Datepeek in the list of automations."
+          }
+        }
+      }
+    },
     "オートメーションの一覧を開く" : {
       "localizations" : {
         "en" : {
@@ -57,16 +67,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Add the Shortcut"
-          }
-        }
-      }
-    },
-    "ショートカットを追加したら、オートメーションの一覧で「Datepeek」のスイッチをオンにします。" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "After adding it, turn on the switch for Datepeek in the list of automations."
           }
         }
       }
