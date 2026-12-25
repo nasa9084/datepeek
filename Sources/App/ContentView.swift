@@ -4,6 +4,9 @@ struct ContentView: View {
     /// Runs `UpdateDateIntent` at 0:00 every day. Shared from the Shortcuts app; the automation in it is
     /// off until the person who adds it turns it on
     private static let midnightShortcut = URL(string: "https://www.icloud.com/shortcuts/075978d212384d6bbabc64699f9c5716")!
+    /// The list of automations in the Shortcuts app, with a switch for each. Not in Apple's documentation;
+    /// it works on iOS 27, and the scheme alone still opens the app
+    private static let automations = URL(string: "shortcuts://automations")!
 
     var body: some View {
         NavigationStack {
@@ -32,9 +35,13 @@ struct ContentView: View {
                 Section {
                     // Before iOS 27 a shared shortcut cannot carry its automation
                     if #available(iOS 27.0, *) {
-                        Text("下のボタンで、毎日0時に日付を新しくするショートカットを追加します。追加したら、ショートカットアプリでオートメーションをオンにして、画面ロック中の実行も許可してください。")
+                        Step(number: 1, text: "毎日0時に日付を新しくするショートカットを追加します。")
                         Link(destination: Self.midnightShortcut) {
                             Label("ショートカットを追加", systemImage: "plus.square.on.square")
+                        }
+                        Step(number: 2, text: "ショートカットを追加したら、オートメーションの一覧で「Datepeek」のスイッチをオンにします。")
+                        Link(destination: Self.automations) {
+                            Label("オートメーションの一覧を開く", systemImage: "switch.2")
                         }
                     } else {
                         Text("ショートカットアプリのオートメーションで、毎日0時に「日付を新しくする」（Datepeek）を実行します。確認なしの実行と、画面ロック中の実行も許可しておきます。")
